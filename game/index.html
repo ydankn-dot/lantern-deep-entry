@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — a maze of keys, sentries and one way out</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffb84d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff3c4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Deep</h1>
+        <p id="level-name">Level 1 · Ember Hollow</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run status">
+      <div class="stat"><span class="stat-label">Time</span><strong id="hud-time">2:00</strong></div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="stat"><span class="stat-label">Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">Gems</span><strong id="hud-gems">0/0</strong></div>
+      <div class="stat"><span class="stat-label">Keys</span><strong id="hud-keys">0/1</strong></div>
+      <div class="stat"><span class="stat-label">Hearts</span><strong id="hud-hearts">♥♥♥</strong></div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-sound" type="button">Sound on</button>
+    </div>
+  </header>
+
+  <section id="playfield">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="520" aria-label="Maze board"></canvas>
+      <div id="toast" aria-live="polite"></div>
+
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">Five depths · one lantern · one way out</p>
+          <h2 id="overlay-title">Find the Sun Keys.<br>Outrun the dark.</h2>
+          <p id="overlay-text">
+            Every depth hides its keys in dead ends worth the detour. Gather them,
+            open the glowing exit, and leave before the clock — or a sentry — catches you.
+            Your map fills in as you walk; chalk remembers where you have been.
+          </p>
+          <div id="difficulty-row" role="group" aria-label="Difficulty">
+            <button type="button" data-difficulty="story">Story<small>more time</small></button>
+            <button type="button" data-difficulty="explorer" class="chosen">Explorer<small>the intended run</small></button>
+            <button type="button" data-difficulty="peril">Peril<small>fast sentries</small></button>
+          </div>
+          <div id="overlay-actions">
+            <button id="btn-start" type="button">Light the lantern</button>
+            <button id="btn-seed" type="button">New maze seed</button>
+          </div>
+          <p id="overlay-stats"></p>
+          <p id="seed-line">Seed <span id="seed-value">1207</span> · same seed, same maze, every time</p>
+        </div>
+      </div>
+    </div>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <h3>Map <span id="map-percent">0% charted</span></h3>
+        <canvas id="minimap" width="300" height="150" aria-label="Explored map"></canvas>
+        <p class="panel-note">Charted corridors only. Gold = key, green = exit.</p>
+      </section>
+
+      <section class="panel" id="objective-panel">
+        <h3>Objective</h3>
+        <ul id="objectives"></ul>
+        <div id="compass-row">
+          <canvas id="compass" width="44" height="44" aria-hidden="true"></canvas>
+          <p id="compass-text">Find a compass and it will lean toward the nearest key.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="tools-panel">
+        <h3>Lantern kit</h3>
+        <ul id="tools"></ul>
+        <div id="stamina-row"><span>Dash</span><div id="stamina-bar"><i id="stamina-fill"></i></div><span>Shift</span></div>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <h3>Controls</h3>
+        <p><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd> walk · <kbd>Shift</kbd> dash</p>
+        <p>Click any charted corridor and the lantern-bearer walks there.</p>
+        <p><kbd>P</kbd> pause · <kbd>R</kbd> restart depth · <kbd>M</kbd> sound</p>
+        <div id="touch-pad" aria-label="On-screen movement">
+          <button type="button" data-dir="up">↑</button>
+          <button type="button" data-dir="left">←</button>
+          <button type="button" data-dir="down">↓</button>
+          <button type="button" data-dir="right">→</button>
+        </div>
+      </section>
+    </aside>
+  </section>
+
+  <footer id="legend">
+    <span><i class="swatch sw-player"></i>You</span>
+    <span><i class="swatch sw-key"></i>Sun Key</span>
+    <span><i class="swatch sw-exit"></i>Exit portal</span>
+    <span><i class="swatch sw-gem"></i>Gem +50</span>
+    <span><i class="swatch sw-sentry"></i>Sentry</span>
+    <span><i class="swatch sw-trap"></i>Thorn trap −8s</span>
+    <span><i class="swatch sw-chalk"></i>Chalk trail</span>
+    <span id="legend-note">Wrong turns cost time. Dead ends pay in gems, tools and keys.</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
